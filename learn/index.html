@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kang Chemist POS</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">✚</div>
+          <div>
+            <h1>Kang Chemist POS</h1>
+            <small>Kang Chemist</small>
+            <small>Located in Uasin Gishu County, Eldoret, Kenya</small>
+            <small>P.O. Box 5807 - 30100, Eldoret</small>
+            <h1>Tel: 0701213532, Email: info@kangchemist.com</h1>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <label class="search-box" aria-label="Search products">
+            <span>⌕</span>
+            <input id="productSearch" type="text" placeholder="Search products, RX, customers"/>
+          </label>
+          <button id="reportsBtn" class="action-btn">Reports</button>
+          <button id="inventoryBtn" class="action-btn">Inventory</button>
+          <button id="salesHistoryBtn" class="action-btn">
+    Sales History
+</button>
+          <button id="newSaleBtn" class="action-btn primary-btn">+ New Sale</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <main class="panel main-panel">
+          <div class="header-row">
+            <h2>Operations Snapshot</h2>
+            <button class="small-cta">Today, 10:42 AM</button>
+          </div>
+
+          <div class="pill-row">
+            <span class="pill active">Front Counter</span>
+            <span class="pill">Prescription Queue</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card"><span>Gross Sales</span><strong>Ksh14,840</strong><div class="delta">▲ 12.8% vs yesterday</div></div>
+            <div class="stat-card"><span>Patients Today</span><strong>287</strong><div class="delta">▲ 18.2% this week</div></div>
+            <div class="stat-card"><span>Refills</span><strong>64</strong><div class="delta">▲ 9.4% in queue</div></div>
+            <div class="stat-card"><span>Inventory Risk</span><strong id="lowStockStat">0</strong><div class="delta negative">Items at or below 10 units</div></div>
+          </div>
+
+          <div class="content-grid">
+            <section class="card">
+              <div class="card-header">
+                <h3>Fast Movers</h3>
+                <span class="tag">Best sellers</span>
+              </div>
+
+              <div class="product-list">
+                <div class="product-item">
+                  <div class="product-icon"></div>
+                  <div class="product-info"><h4>Amoxicillin</h4><p>Prescription · Antibiotic</p></div>
+                  <span class="qty">42 sold</span><span class="price">Ksh150.00</span>
+                </div>
+                <div class="product-item">
+                  <div class="product-icon"></div>
+                  <div class="product-info"><h4>Paracetamol 500 mg tablets</h4><p>OTC · Pain &amp; fever</p></div>
+                  <span class="qty">39 sold</span><span class="price">Ksh20.00</span>
+                </div>
+                <div class="product-item">
+                  <div class="product-icon"></div>
+                  <div class="product-info"><h4>Artemether/lumefantrine (Coartem, Lonart)</h4><p>Antimalarial</p></div>
+                  <span class="qty">27 sold</span><span class="price">Ksh350.00</span>
+                </div>
+                <div class="product-item">
+                  <div class="product-icon"></div>
+                  <div class="product-info"><h4>Oral rehydration salts (ORS)</h4><p>Gastrointestinal</p></div>
+                  <span class="qty">24 sold</span><span class="price">Ksh50.00</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <h3>Recent Sales</h3>
+                <span class="tag">Live</span>
+              </div>
+
+              <div class="sale-list">
+                <div class="sale-item">
+                  <div><strong>Maria Lopez</strong><small>Rx refill · 2 items</small></div>
+                  <div class="sale-amount"><strong>Ksh460.00</strong><span>12:14 PM</span></div>
+                </div>
+                <div class="sale-item">
+                  <div><strong>Kenneth Paul</strong><small>OTC bundle · 5 items</small></div>
+                  <div class="sale-amount"><strong>Ksh640.00</strong><span>11:58 AM</span></div>
+                </div>
+                <div class="sale-item">
+                  <div><strong>Grace Kim</strong><small>Vaccination follow-up</small></div>
+                  <div class="sale-amount"><strong>Ksh280.00</strong><span>11:40 AM</span></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </main>
+
+        <aside class="panel sidebar">
+          <div class="cart-header">
+            <h3>Current Sale</h3>
+            <span class="cart-badge">#1042</span>
+          </div>
+
+          <div class="cart-items"></div>
+
+          <div class="total-box">
+            <div class="row"><span>Subtotal</span><strong id="subtotalValue">Ksh 0.00</strong></div>
+            <div class="row"><span>Tax</span><strong id="taxValue">Ksh 0.00</strong></div>
+            <div class="row" style="font-size:1.1rem; margin-top:12px;">
+              <span>Total</span><strong id="totalValue">Ksh 0.00</strong>
+            </div>
+            <button id="processPaymentBtn" class="pay-btn">Process Payment</button>
+          </div>
+
+          <div class="mini-chart">
+            <div class="header-row" style="margin-bottom:0;">
+              <h3 style="font-size:1rem;">Weekly Revenue</h3>
+              <span class="tag">+18.4%</span>
+            </div>
+            <div class="bars" aria-label="weekly revenue chart">
+              <div class="bar" style="height: 35%;"></div>
+              <div class="bar" style="height: 48%;"></div>
+              <div class="bar" style="height: 52%;"></div>
+              <div class="bar" style="height: 68%;"></div>
+              <div class="bar" style="height: 58%;"></div>
+              <div class="bar" style="height: 78%;"></div>
+              <div class="bar" style="height: 90%;"></div>
+            </div>
+            <div class="bottom-meta">
+              <span><span class="dot"></span>Conversion</span>
+              <strong>82.6%</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script>
+// ===============================
+// STOCK LIST  ("Name:quantity:price in Ksh")
+// ===============================
+const pharmacyStock = {
+  painFeverInflammation: [
+    "Paracetamol 500 mg tablets:100:20", "Paracetamol syrup:50:150", "Paracetamol suppositories:30:200",
+    "Ibuprofen:100:30", "Diclofenac tablets:50:40", "Diclofenac gel:30:350",
+    "Mefenamic acid:50:50", "Aspirin:100:30"
+  ],
+  antimalarials: [
+    "Artemether/lumefantrine (Coartem, Lonart):200:350", "Dihydroartemisinin/piperaquine:100:450",
+    "Artesunate injection:50:600", "Quinine:100:150",
+    "Sulfadoxine/pyrimethamine (malaria prevention in pregnancy):50:100"
+  ],
+  // Prescription-only
+  antibiotics: [
+    "Amoxicillin:100:150", "Amoxicillin/clavulanate:50:600", "Cloxacillin:30:200", "Azithromycin:50:350",
+    "Erythromycin:30:250", "Ciprofloxacin:50:200", "Metronidazole:50:100", "Doxycycline:50:120",
+    "Cotrimoxazole:50:100", "Ceftriaxone:50:250"
+  ],
+  gastrointestinal: [
+    "Oral rehydration salts (ORS):100:50", "Zinc sulphate dispersible tablets:50:150", "Antacids:50:100",
+    "Omeprazole:50:200", "Ranitidine alternatives:50:150", "Loperamide:50:80",
+    "Hyoscine butylbromide:50:150", "Albendazole:50:100", "Mebendazole:50:80"
+  ],
+  allergyRespiratory: [
+    "Cetirizine:50:60", "Loratadine:50:80", "Chlorpheniramine:50:40", "Salbutamol inhaler:50:450",
+    "Cough syrups:50:250", "Decongestants:50:200", "Prednisolone:50:100"
+  ],
+  // Prescription-only
+  chronicConditions: [
+    "Amlodipine:50:150", "Enalapril:50:150", "Losartan:50:250", "Hydrochlorothiazide:50:120",
+    "Atenolol:50:150", "Metformin:50:150", "Glibenclamide:50:120", "Gliclazide:50:250",
+    "Insulin (cold chain required):50:1200"
+  ],
+  womensFamilyHealth: [
+    "Oral contraceptives:50:150", "Emergency contraceptives:50:300", "Condoms:50:100",
+    "Pregnancy test kits:50:100", "Folic acid:50:100", "Iron/folate tablets:50:150",
+    "Clotrimazole pessaries:50:250", "Clotrimazole cream:50:200"
+  ],
+  vitaminsSupplements: [
+    "Vitamin C:50:250", "Multivitamins:50:500", "B-complex:50:300", "Calcium:50:450",
+    "Vitamin D:50:600", "Zinc:50:350"
+  ],
+  firstAidConsumables: [
+    "Bandages:50:100", "Cotton wool:50:150", "Gauze:50:100", "Plasters:50:150",
+    "Antiseptics (Dettol, povidone iodine):50:250", "Surgical spirit:50:200", "Gloves:50:800",
+    "Syringes and needles:50:20", "Thermometers:50:450", "BP monitors:50:3500",
+    "Glucometers and strips:50:2500", "Rapid test kits (malaria, HIV self-test):50:150"
+  ],
+  skinCare: [
+    "Hydrocortisone cream:50:250", "Miconazole cream:50:250", "Ketoconazole cream:50:350",
+    "Calamine lotion:50:300", "Petroleum jelly:50:150", "Sunscreen:50:900"
+  ],
+  babyCare: [
+    "Diapers:50:900", "Baby formula:50:1800", "Baby powder:50:350", "Gripe water:50:250",
+    "Nappy rash cream:50:300"
+  ]
+};
+
+const prescriptionOnly = ["antibiotics", "chronicConditions"];
+const LOW_STOCK = 10;
+const TAX_RATE = 0.16;
+
+// Flat lookup built from the stock list: inventory["Amoxicillin"] -> { stock, price, ... }
+const inventory = {};
+
+/* ===============================
+   LOAD SAVED MEDICINE DETAILS
+================================ */
+try {
+    const savedProducts = JSON.parse(
+        localStorage.getItem("KangChemistProducts") || "{}"
+    );
+
+    Object.values(savedProducts).forEach(product => {
+        if (
+            product &&
+            typeof product.name === "string" &&
+            product.name.trim() &&
+            Number.isFinite(product.price) &&
+            product.price >= 0 &&
+            Number.isFinite(product.stock) &&
+            product.stock >= 0 &&
+            typeof product.category === "string"
+        ) {
+            inventory[product.name] = {
+                name: product.name,
+                category: product.category,
+                stock: product.stock,
+                price: product.price,
+                rx: product.rx === true
+            };
+        }
+    });
+} catch (error) {
+    console.error("Could not load saved medicine details:", error);
+}
+
+const categoryLabel = key =>
+    key.replace(/([A-Z])/g, " $1").replace(/^./, c => c.toUpperCase());
+
+
+for (const [category, entries] of Object.entries(pharmacyStock)) {
+    entries.forEach(entry => {
+        const [name, qty, price] = entry.split(":");
+
+        inventory[name] = {
+            name: name,
+            category: category,
+            stock: Number(qty),
+            price: Number(price),
+            rx: prescriptionOnly.includes(category)
+        };
+    });
+}
+
+
+/* =========================================
+   LOAD DEFAULT AND SAVED MEDICINE DATA
+   ========================================= */
+
+const PRODUCTS_STORAGE_KEY = "kangChemistProducts";
+const STOCK_STORAGE_KEY = "kangChemistStock";
+
+// Load default products first.
+for (const [category, entries] of Object.entries(pharmacyStock)) {
+    entries.forEach(entry => {
+        const [name, qty, price] = entry.split(":");
+
+        inventory[name] = {
+            name,
+            category,
+            stock: Number(qty),
+            price: Number(price),
+            rx: prescriptionOnly.includes(category)
+        };
+    });
+}
+
+// Restore saved medicine details.
+// Saved products override defaults instead of being overwritten.
+try {
+    const savedProducts = JSON.parse(
+        localStorage.getItem(PRODUCTS_STORAGE_KEY) || "{}"
+    );
+
+    Object.values(savedProducts).forEach(product => {
+        if (
+            product &&
+            typeof product.name === "string" &&
+            product.name.trim() &&
+            typeof product.category === "string" &&
+            Number.isFinite(product.price) &&
+            product.price >= 0 &&
+            Number.isSafeInteger(product.stock) &&
+            product.stock >= 0
+        ) {
+            inventory[product.name] = {
+                name: product.name,
+                category: product.category,
+                stock: product.stock,
+                price: product.price,
+                rx: product.rx === true
+            };
+        }
+    });
+} catch (error) {
+    console.error("Could not load saved medicines:", error);
+}
+
+// Restore the latest stock quantities.
+try {
+    const savedStock = JSON.parse(
+        localStorage.getItem(STOCK_STORAGE_KEY) || "{}"
+    );
+
+    Object.entries(savedStock).forEach(([name, quantity]) => {
+        if (
+            inventory[name] &&
+            Number.isSafeInteger(quantity) &&
+            quantity >= 0
+        ) {
+            inventory[name].stock = quantity;
+        }
+    });
+} catch (error) {
+    console.error("Could not load saved stock:", error);
+}
+
+// Keep storage keys consistent throughout the application.
+function saveStock() {
+    const stockData = {};
+
+    Object.values(inventory).forEach(product => {
+        stockData[product.name] = product.stock;
+    });
+
+    localStorage.setItem(
+        STOCK_STORAGE_KEY,
+        JSON.stringify(stockData)
+    );
+}
+
+// Refresh the low-stock indicator on startup.
+updateLowStockStat();
+
+
+// Save current stock quantities
+function saveStock() {
+    const stockData = {};
+
+    Object.keys(inventory).forEach(name => {
+        stockData[name] = inventory[name].stock;
+    });
+
+    localStorage.setItem("kangChemistStock", JSON.stringify(stockData));
+}
+
+// ===============================
+// HELPERS
+// ===============================
+const fmt = n => "Ksh " + n.toLocaleString("en-KE", {
+    minimumFractionDigits: 2, maximumFractionDigits: 2
+});
+const round2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
+
+function printWithMode(mode) {
+    document.body.classList.add(mode);
+    const cleanup = () => {
+        document.body.classList.remove(mode);
+        window.removeEventListener("afterprint", cleanup);
+    };
+    window.addEventListener("afterprint", cleanup);
+    window.print();
+}
+
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[c]);
+}
+
+function updateLowStockStat() {
+    const low = Object.values(inventory).filter(p => p.stock <= LOW_STOCK).length;
+    document.getElementById("lowStockStat").textContent = low;
+}
+
+// ===============================
+// STOCK + CART
+// ===============================
+function deductStock(items) {
+    // Validate every line before changing any stock
+    for (const item of items) {
+        const product = inventory[item.name];
+        if (!product || item.quantity > product.stock) {
+            alert("Insufficient stock for " + item.name +
+                  ". Available: " + (product ? product.stock : 0));
+            return false;
+        }
+    }
+     items.forEach(item => {
+    inventory[item.name].stock -= item.quantity;
+});
+
+saveStock();
+updateLowStockStat();
+
+return true;
+}
+
+function getCartSummary() {
+    const items = Array.from(document.querySelectorAll(".cart-item")).map(row => {
+        const price = Number(row.dataset.price);
+        const quantity = Number(row.querySelector(".counter span").textContent);
+        return { name: row.dataset.name, price, quantity, lineTotal: price * quantity };
+    });
+    const subtotal = items.reduce((sum, i) => sum + i.lineTotal, 0);
+    const tax = subtotal * TAX_RATE;
+    return { items, subtotal, tax, total: subtotal + tax };
+}
+
+function updateCartTotal() {
+    document.querySelectorAll(".cart-item").forEach(row => {
+        const price = Number(row.dataset.price);
+        const qty = Number(row.querySelector(".counter span").textContent);
+        row.querySelector("small").textContent = `Qty ${qty} · ${fmt(price)} each`;
+        row.querySelector(".line-total").textContent = fmt(price * qty);
+    });
+    const s = getCartSummary();
+    document.getElementById("subtotalValue").textContent = fmt(s.subtotal);
+    document.getElementById("taxValue").textContent = fmt(s.tax);
+    document.getElementById("totalValue").textContent = fmt(s.total);
+}
+
+function addProductToCart(name) {
+    const product = inventory[name];
+    if (!product) {
+        alert("Stock has not been configured for " + name);
+        return;
+    }
+
+    const cart = document.querySelector(".cart-items");
+    let row = Array.from(cart.children).find(r => r.dataset.name === name);
+    const currentQty = row ? Number(row.querySelector(".counter span").textContent) : 0;
+
+    if (currentQty >= product.stock) {
+        alert("Insufficient stock for " + name + ". Available: " + product.stock);
+        return;
+    }
+
+    if (row) {
+        row.querySelector(".counter span").textContent = currentQty + 1;
+    } else {
+        row = document.createElement("div");
+        row.className = "cart-item";
+        row.dataset.name = name;
+        row.dataset.price = product.price;
+        row.innerHTML = `
+            <div><h4>${escapeHtml(name)}</h4><small></small></div>
+            <div class="counter"><button>-</button><span>1</span><button>+</button></div>
+            <strong class="line-total"></strong>`;
+
+        const [minus, plus] = row.querySelectorAll(".counter button");
+        const qtyEl = row.querySelector(".counter span");
+
+        minus.addEventListener("click", () => {
+            const value = Number(qtyEl.textContent);
+            if (value > 1) qtyEl.textContent = value - 1;
+            else row.remove();
+            updateCartTotal();
+        });
+
+        plus.addEventListener("click", () => {
+            const value = Number(qtyEl.textContent);
+            if (value >= inventory[name].stock) {
+                alert("Insufficient stock for " + name + ". Available: " + inventory[name].stock);
+                return;
+            }
+            qtyEl.textContent = value + 1;
+            updateCartTotal();
+        });
+
+        cart.appendChild(row);
+    }
+    updateCartTotal();
+}
+
+// ===============================
+// NEW SALE WINDOW (built from the stock list)
+// ===============================
+document.getElementById("newSaleBtn").addEventListener("click", () => {
+    const saleWindow = document.createElement("div");
+    saleWindow.className = "sale-modal";
+
+    const productRows = Object.values(inventory).map(p => `
+        <div class="sale-product" data-name="${escapeHtml(p.name)}"
+             data-search="${escapeHtml((p.name + " " + categoryLabel(p.category)).toLowerCase())}">
+            <span></span>
+            <div>
+                <strong>${escapeHtml(p.name)}</strong>
+                <small>${categoryLabel(p.category)}${p.rx ? " · Prescription" : ""} ·
+                    ${p.stock <= 0 ? "Out of stock" : p.stock + " in stock" + (p.stock <= LOW_STOCK ? " (low)" : "")}
+                </small>
+            </div>
+            <strong>${fmt(p.price)}</strong>
+            <button class="add-product" ${p.stock <= 0 ? "disabled" : ""}>Add</button>
+        </div>`).join("");
+
+    saleWindow.innerHTML = `
+        <div class="sale-modal-content">
+            <div class="modal-header">
+                <h2>New Sale</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="sale-search">
+                <input type="text" id="saleProductSearch" placeholder="Search medicine, product or category...">
+            </div>
+            <div class="sale-products" style="max-height:60vh; overflow-y:auto;">${productRows}</div>
+        </div>`;
+
+    document.body.appendChild(saleWindow);
+
+    saleWindow.querySelector(".close-modal").addEventListener("click", () => saleWindow.remove());
+
+    saleWindow.querySelectorAll(".add-product").forEach(button => {
+        button.addEventListener("click", () => {
+            addProductToCart(button.closest(".sale-product").dataset.name);
+            saleWindow.remove();
+        });
+    });
+
+    const search = saleWindow.querySelector("#saleProductSearch");
+    search.addEventListener("input", () => {
+        const text = search.value.toLowerCase();
+        saleWindow.querySelectorAll(".sale-product").forEach(product => {
+            product.style.display = product.dataset.search.includes(text) ? "flex" : "none";
+        });
+    });
+    search.focus();
+});
+
+// Fast Movers search
+document.getElementById("productSearch").addEventListener("input", e => {
+    const text = e.target.value.toLowerCase();
+    document.querySelectorAll(".product-item").forEach(product => {
+        const name = product.querySelector("h4").textContent.toLowerCase();
+        product.style.display = name.includes(text) ? "flex" : "none";
+    });
+});
+
+ // ===============================
+ // PERMANENT SALES RECORDS
+ // ===============================
+
+ const SALES_STORAGE_KEY = "kangChemistSales";
+
+ function loadSalesHistory() {
+     try {
+         const savedSales = localStorage.getItem(SALES_STORAGE_KEY);
+
+         if (!savedSales) return [];
+
+         const parsedSales = JSON.parse(savedSales);
+
+         if (!Array.isArray(parsedSales)) {
+             console.error("Saved sales data is not a valid list.");
+             return [];
+         }
+
+         return parsedSales.filter(sale =>
+             sale &&
+             typeof sale.receiptNumber === "string" &&
+             typeof sale.date === "string" &&
+             Array.isArray(sale.items) &&
+             Number.isFinite(sale.total)
+         );
+     } catch (error) {
+         console.error("Could not load sales history:", error);
+         alert("Could not read saved sales. Check the browser Console.");
+         return [];
+     }
+ }
+
+ let salesHistory = loadSalesHistory();
+
+ function saveSale(summary, payment, receiptNumber) {
+     const sale = {
+         id: receiptNumber,
+         receiptNumber: receiptNumber,
+         date: new Date().toISOString(),
+
+         items: summary.items.map(item => ({
+             name: item.name,
+             quantity: item.quantity,
+             price: item.price,
+             lineTotal: item.lineTotal
+         })),
+
+         subtotal: summary.subtotal,
+         tax: summary.tax,
+         total: summary.total,
+         paymentMethod: payment.method,
+
+         // Store the details available from the payment screen.
+         paymentDetails: payment.method === "Cash"
+             ? {
+                 received: payment.received,
+                 change: payment.change
+             }
+             : {
+                 phone: payment.phone || ""
+             }
+     };
+ 
+// ========================================
+// SAFER SALE AND STOCK SAVING
+// ========================================
+
+function commitSaleSafely(summary, payment, receiptNumber) {
+
+    // Check all stock before making changes
+    for (const item of summary.items) {
+        const product = inventory[item.name];
+
+        if (
+            !product ||
+            !Number.isSafeInteger(item.quantity) ||
+            item.quantity <= 0 ||
+            item.quantity > product.stock
+        ) {
+            throw new Error(
+                "Insufficient or invalid stock for " + item.name
+            );
+        }
+    }
+
+    // Prepare updated stock
+    const updatedStock = {};
+
+    Object.values(inventory).forEach(product => {
+        updatedStock[product.name] = product.stock;
+    });
+
+    summary.items.forEach(item => {
+        updatedStock[item.name] -= item.quantity;
+    });
+
+    // Prepare sale record
+    const sale = {
+        id: receiptNumber,
+        receiptNumber: receiptNumber,
+        date: new Date().toISOString(),
+
+        items: summary.items.map(item => ({
+            name: item.name,
+            quantity: item.quantity,
+            price: item.price,
+            lineTotal: item.lineTotal
+        })),
+
+        subtotal: summary.subtotal,
+        tax: summary.tax,
+        total: summary.total,
+        paymentMethod: payment.method,
+
+        paymentDetails: payment.method === "Cash"
+            ? {
+                received: payment.received,
+                change: payment.change
+            }
+            : {
+                phone: payment.phone || ""
+            }
+    };
+
+    const updatedSales = [...salesHistory, sale];
+
+    // Keep previous records for rollback
+    const previousStock = localStorage.getItem(STOCK_STORAGE_KEY);
+    const previousSales = localStorage.getItem(SALES_STORAGE_KEY);
+
+    try {
+        localStorage.setItem(
+            STOCK_STORAGE_KEY,
+            JSON.stringify(updatedStock)
+        );
+
+        localStorage.setItem(
+            SALES_STORAGE_KEY,
+            JSON.stringify(updatedSales)
+        );
+
+    } catch (error) {
+
+        // Attempt to restore previous records
+        try {
+            if (previousStock === null) {
+                localStorage.removeItem(STOCK_STORAGE_KEY);
+            } else {
+                localStorage.setItem(STOCK_STORAGE_KEY, previousStock);
+            }
+
+            if (previousSales === null) {
+                localStorage.removeItem(SALES_STORAGE_KEY);
+            } else {
+                localStorage.setItem(SALES_STORAGE_KEY, previousSales);
+            }
+
+        } catch (rollbackError) {
+            console.error("Rollback failed:", rollbackError);
+        }
+
+        throw error;
+    }
+
+    // Update inventory only after storage writes succeed
+    Object.entries(updatedStock).forEach(([name, quantity]) => {
+        if (inventory[name]) {
+            inventory[name].stock = quantity;
+        }
+    });
+
+    salesHistory = updatedSales;
+
+    updateLowStockStat();
+
+    return sale;
+}
+
+// ===============================
+// RECEIPT
+// ===============================
+
+function showReceipt(summary, payment, savedReceiptNumber, savedDate, isDuplicate = false) {
+    const receiptNumber = savedReceiptNumber ||
+        document.querySelector(".cart-badge").textContent;
+
+    const receiptDate = new Intl.DateTimeFormat("en-KE", {
+        dateStyle: "medium",
+        timeStyle: "short"
+    }).format(savedDate ? new Date(savedDate) : new Date());
+
+    const paymentDetails = payment.method === "Cash"
+        ? `<div class="receipt-row">
+               <span>Cash received</span>
+               <strong>${fmt(payment.received || 0)}</strong>
+           </div>
+           <div class="receipt-row">
+               <span>Change</span>
+               <strong>${fmt(payment.change || 0)}</strong>
+           </div>`
+        : `<div class="receipt-row">
+               <span>M-Pesa phone</span>
+               <strong>${escapeHtml(payment.phone || "Not recorded")}</strong>
+           </div>`;
+
+    const receiptModal = document.createElement("div");
+    receiptModal.className = "sale-modal receipt-modal";
+
+    receiptModal.innerHTML = `
+        <section class="receipt">
+            <header class="receipt-header">
+                <h2>Kang Chemist</h2>
+                <p>Located in Uasin Gishu County· Eldoret, Kenya</p>
+                <p>Tel: 0701213532</p>
+                <p>Email: info@kangchemist.com</p>
+                <h3>Payment receipt</h3>
+                <p><strong>${isDuplicate ? "DUPLICATE RECEIPT" : "ORIGINAL RECEIPT"}</strong></p>
+            </header>
+
+            <div class="receipt-row">
+                <span>Receipt</span>
+                <strong>${escapeHtml(receiptNumber)}</strong>
+            </div>
+
+            <div class="receipt-row">
+                <span>Date</span>
+                <strong>${escapeHtml(receiptDate)}</strong>
+            </div>
+
+            <div class="receipt-row">
+                <span>Payment method</span>
+                <strong>${escapeHtml(payment.method)}</strong>
+            </div>
+
+            <div class="receipt-items">
+                <div class="receipt-item receipt-item-heading">
+                    <strong>Item</strong>
+                    <strong>Qty</strong>
+                    <strong>Amount</strong>
+                </div>
+
+                ${summary.items.map(item => `
+                    <div class="receipt-item">
+                        <span>${escapeHtml(item.name)}</span>
+                        <span>${item.quantity}</span>
+                        <strong>${fmt(item.lineTotal)}</strong>
+                    </div>
+                `).join("")}
+            </div>
+
+            <div class="receipt-row">
+                <span>Subtotal</span>
+                <strong>${fmt(summary.subtotal)}</strong>
+            </div>
+
+            <div class="receipt-row">
+                <span>Tax</span>
+                <strong>${fmt(summary.tax)}</strong>
+            </div>
+
+            <div class="receipt-row receipt-total">
+                <span>Total paid</span>
+                <strong>${fmt(summary.total)}</strong>
+            </div>
+
+            ${paymentDetails}
+
+            <p class="receipt-thanks">
+                Thank you for shopping with us.
+            </p>
+
+            <div class="receipt-actions">
+                <button type="button" class="action-btn close-receipt">
+                    Close
+                </button>
+                <button type="button" class="pay-btn print-receipt">
+                    Print receipt
+                </button>
+            </div>
+        </section>
+    `;
+
+    document.body.appendChild(receiptModal);
+
+    receiptModal.querySelector(".close-receipt")
+        .addEventListener("click", () => receiptModal.remove());
+
+    receiptModal.querySelector(".print-receipt")
+        .addEventListener("click", () => window.print());
+
+    receiptModal.addEventListener("click", event => {
+        if (event.target === receiptModal) receiptModal.remove();
+    });
+}
+// START-UP
+// ===============================
+// PAYMENT
+// ===============================
+document.getElementById("processPaymentBtn").addEventListener("click", () => {
+    const summary = getCartSummary();
+    if (summary.items.length === 0) {
+        alert("Add at least one item before processing payment.");
+        return;
+    }
+    const total = summary.total;
+
+    const paymentModal = document.createElement("div");
+    paymentModal.className = "sale-modal";
+    paymentModal.innerHTML = `
+        <div class="sale-modal-content payment-modal">
+            <div class="modal-header">
+                <h2>Process Payment</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="payment-total">
+                <span>Total Amount</span>
+                <strong>${fmt(total)}</strong>
+            </div>
+            <h3>Payment Method</h3>
+            <div class="payment-methods">
+                <button class="payment-method active" data-method="Cash">💵 Cash</button>
+                <button class="payment-method" data-method="M-Pesa">📱 M-Pesa</button>
+            </div>
+            <div id="cashSection">
+                <label>Amount Received</label>
+                <input id="amountReceived" type="number" min="0" step="0.01" placeholder="Enter amount received">
+                <div class="change-box">
+                    <span>Change</span>
+                    <strong id="changeAmount">Ksh 0.00</strong>
+                </div>
+            </div>
+            <div id="mpesaSection" style="display:none;">
+                <label>M-Pesa Phone Number</label>
+                <input id="mpesaPhone" type="tel" placeholder="07XXXXXXXX">
+                <p class="payment-note">Enter the customer's M-Pesa phone number.</p>
+            </div>
+            <button id="completeSaleBtn" class="pay-btn">Complete Sale</button>
+        </div>`;
+
+    document.body.appendChild(paymentModal);
+    paymentModal.querySelector(".close-modal").addEventListener("click", () => paymentModal.remove());
+
+    const methodButtons = paymentModal.querySelectorAll(".payment-method");
+    const cashSection = paymentModal.querySelector("#cashSection");
+    const mpesaSection = paymentModal.querySelector("#mpesaSection");
+
+    methodButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            methodButtons.forEach(b => b.classList.remove("active"));
+            button.classList.add("active");
+            const isCash = button.dataset.method === "Cash";
+            cashSection.style.display = isCash ? "block" : "none";
+            mpesaSection.style.display = isCash ? "none" : "block";
+        });
+    });
+
+    const amountReceived = paymentModal.querySelector("#amountReceived");
+    const changeAmount = paymentModal.querySelector("#changeAmount");
+    amountReceived.addEventListener("input", () => {
+        const received = parseFloat(amountReceived.value) || 0;
+        changeAmount.textContent = fmt(Math.max(received - total, 0));
+    });
+
+    paymentModal.querySelector("#completeSaleBtn").addEventListener("click", () => {
+        const method = paymentModal.querySelector(".payment-method.active").dataset.method;
+        const payment = { method };
+
+        if (method === "Cash") {
+            payment.received = parseFloat(amountReceived.value) || 0;
+            if (payment.received < total) {
+                alert("Amount received is less than the total.");
+                return;
+            }
+            payment.change = payment.received - total;
+        } else {
+            payment.phone = paymentModal.querySelector("#mpesaPhone").value.trim();
+            if (!payment.phone) {
+                alert("Please enter the M-Pesa phone number.");
+                return;
+            }
+        }
+
+       const badge = document.querySelector(".cart-badge");
+const receiptNumber = badge.textContent;
+
+let savedSale;
+
+try {
+    savedSale = commitSaleSafely(
+        summary,
+        payment,
+        receiptNumber
+    );
+
+} catch (error) {
+    alert(
+        "Sale could not be completed. " +
+        "No changes should be made to the sale records. Please try again."
+    );
+
+    console.error("Sale saving error:", error);
+    return;
+}
+
+paymentModal.remove();
+
+showReceipt(
+    summary,
+    payment,
+    savedSale.receiptNumber,
+    savedSale.date
+);
+
+        // Start the next sale
+        badge.textContent = "#" + (parseInt(badge.textContent.slice(1), 10) + 1);
+        document.querySelector(".cart-items").innerHTML = "";
+        updateCartTotal();
+    });
+});
+
+/* ===============================
+   INVENTORY MANAGEMENT SCREEN
+================================ */
+document.getElementById("inventoryBtn").addEventListener("click", () => {
+    const modal = document.createElement("div");
+    modal.className = "sale-modal";
+
+    modal.innerHTML = `
+        <div class="sale-modal-content" style="max-width:950px;">
+            <div class="modal-header">
+                <h2>Inventory Management</h2>
+                <button id="addMedicineBtn" type="button">
+                    + Add New Medicine
+                </button>
+                <button class="close-modal" type="button">&times;</button>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:15px;">
+                <input
+                    id="inventorySearch"
+                    type="text"
+                    placeholder="Search medicines..."
+                    style="flex:1; min-width:180px; padding:10px;"
+                />
+                <span id="inventoryCount"></span>
+            </div>
+
+            <div style="overflow-x:auto; max-height:60vh; overflow-y:auto;">
+                <table style="width:100%; border-collapse:collapse;">
+                    <thead>
+                        <tr>
+                            <th style="text-align:left; padding:10px;">Medicine</th>
+                            <th style="text-align:right; padding:10px;">Stock</th>
+                            <th style="text-align:right; padding:10px;">Price</th>
+                            <th style="text-align:left; padding:10px;">Status</th>
+                            <th style="padding:10px;">Restock</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+        
+    `;
+
+    document.body.appendChild(modal);
+
+    const tbody = modal.querySelector("#inventoryTableBody");
+    const search = modal.querySelector("#inventorySearch");
+    const count = modal.querySelector("#inventoryCount");
+
+    function renderInventory() {
+        const query = search.value.trim().toLowerCase();
+
+        const products = Object.values(inventory).filter(product =>
+            product.name.toLowerCase().includes(query) ||
+            categoryLabel(product.category).toLowerCase().includes(query)
+        );
+
+        count.textContent = `${products.length} medicines`;
+
+        tbody.innerHTML = products.map(product => {
+            let status = "In stock";
+
+            if (product.stock <= 0) {
+                status = "OUT OF STOCK";
+            } else if (product.stock <= LOW_STOCK) {
+                status = "LOW STOCK";
+            }
+
+            return `
+                <tr>
+                    <td style="padding:10px; border-bottom:1px solid #ddd;">
+                        ${escapeHtml(product.name)}
+                    </td>
+                    <td style="padding:10px; text-align:right; border-bottom:1px solid #ddd;">
+                        ${product.stock}
+                    </td>
+                    <td style="padding:10px; text-align:right; border-bottom:1px solid #ddd;">
+                        ${fmt(product.price)}
+                    </td>
+                    <td style="padding:10px; border-bottom:1px solid #ddd;">
+                        ${status}
+                    </td>
+                    <td style="padding:10px; border-bottom:1px solid #ddd;">
+                        <button
+                            type="button"
+                            class="restock-btn action-btn"
+                            data-name="${escapeHtml(product.name)}"
+                        >Restock</button>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+
+        if (products.length === 0) {
+            tbody.innerHTML = `
+                <tr><td colspan="5" style="padding:15px;">
+                    No matching medicines found.
+                </td></tr>
+            `;
+        }
+    }
+
+    search.addEventListener("input", renderInventory);
+
+    tbody.addEventListener("click", event => {
+        const button = event.target.closest(".restock-btn");
+        if (!button) return;
+
+        const name = button.dataset.name;
+        const product = inventory[name];
+
+        if (!product) return;
+
+        const answer = prompt(
+            `Current stock of ${name}: ${product.stock}\n` +
+            "Enter the quantity received:"
+        );
+
+        if (answer === null) return;
+
+        const quantityText = answer.trim();
+
+        if (!/^\d+$/.test(quantityText) || Number(quantityText) <= 0) {
+            alert("Enter a whole number greater than zero.");
+            return;
+        }
+
+        const quantity = Number(quantityText);
+
+        if (!Number.isSafeInteger(product.stock + quantity)) {
+            alert("The stock quantity is too large.");
+            return;
+        }
+
+        product.stock += quantity;
+
+        try {
+            saveStock();
+        } catch (error) {
+            product.stock -= quantity;
+            alert("Could not save the stock update. Please try again.");
+            console.error(error);
+            return;
+        }
+
+        updateLowStockStat();
+        renderInventory();
+
+        alert(
+            `${name} restocked successfully.\n` +
+            `New stock: ${product.stock}`
+        );
+    });
+
+    modal.querySelector(".close-modal").addEventListener("click", () => {
+        modal.remove();
+    });
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) modal.remove();
+    });
+
+    renderInventory();
+   });
+    
+/* ===============================
+   ADD NEW MEDICINE FORM
+================================ */
+
+document.addEventListener("click", function (event) {
+    // Open the form
+    if (event.target.closest("#addMedicineBtn")) {
+        const inventoryModal = event.target.closest(".sale-modal");
+
+        if (!inventoryModal) return;
+
+        const existingForm = document.getElementById("addMedicineForm");
+        if (existingForm) existingForm.remove();
+
+        const formHTML = `
+            <div id="addMedicineForm" style="padding:15px;">
+                <h3>Add New Medicine</h3>
+
+                <label for="newMedicineName">Medicine Name</label>
+                <input id="newMedicineName" type="text"
+                    placeholder="Enter medicine name" required>
+
+                <label for="newMedicineCategory">Category</label>
+                <select id="newMedicineCategory" required>
+                    <option value="">Select category</option>
+                    <option value="painFeverInflammation">Pain, Fever &amp; Inflammation</option>
+                    <option value="antimalarials">Antimalarials</option>
+                    <option value="antibiotics">Antibiotics</option>
+                    <option value="gastrointestinal">Gastrointestinal</option>
+                    <option value="allergyRespiratory">Allergy &amp; Respiratory</option>
+                    <option value="chronicConditions">Chronic Conditions</option>
+                    <option value="womensFamilyHealth">Women's &amp; Family Health</option>
+                    <option value="vitaminsSupplements">Vitamins &amp; Supplements</option>
+                    <option value="firstAidConsumables">First Aid &amp; Consumables</option>
+                    <option value="skinCare">Skin Care</option>
+                    <option value="babyCare">Baby Care</option>
+                </select>
+
+                <label for="newMedicineStock">Opening Stock</label>
+                <input id="newMedicineStock" type="number"
+                    min="0" step="1" placeholder="Enter quantity" required>
+
+                <label for="newMedicinePrice">Selling Price (Ksh)</label>
+                <input id="newMedicinePrice" type="number"
+                    min="0" step="0.01" placeholder="Enter price" required>
+
+                <label>
+                    <input id="newMedicineRx" type="checkbox">
+                    Prescription required
+                </label>
+
+                <button id="saveNewMedicineBtn" type="button">
+                    Save Medicine
+                </button>
+
+                <button id="cancelNewMedicineBtn" type="button">
+                    Cancel
+                </button>
+            </div>
+        `;
+
+        inventoryModal.querySelector(".sale-modal-content")
+            .insertAdjacentHTML("beforeend", formHTML);
+
+        document.getElementById("newMedicineName").focus();
+        return;
+    }
+
+    // Cancel the form
+    if (event.target.closest("#cancelNewMedicineBtn")) {
+        document.getElementById("addMedicineForm")?.remove();
+        return;
+    }
+
+    // Save the new medicine
+    if (event.target.closest("#saveNewMedicineBtn")) {
+        const form = document.getElementById("addMedicineForm");
+        if (!form) return;
+
+        const name = document.getElementById("newMedicineName")
+            .value.trim();
+        const category = document.getElementById("newMedicineCategory")
+            .value;
+        const stockInput = document.getElementById("newMedicineStock")
+            .value.trim();
+        const priceInput = document.getElementById("newMedicinePrice")
+            .value.trim();
+        const stock = Number(stockInput);
+        const price = Number(priceInput);
+        const rx = document.getElementById("newMedicineRx").checked;
+
+        if (!name || !category) {
+            alert("Enter the medicine name and select a category.");
+            return;
+        }
+
+        if (
+            stockInput === "" ||
+            !Number.isSafeInteger(stock) ||
+            stock < 0
+        ) {
+            alert("Opening stock must be a whole number of zero or more.");
+            return;
+        }
+
+        if (
+            priceInput === "" ||
+            !Number.isFinite(price) ||
+            price < 0
+        ) {
+            alert("Enter a valid selling price.");
+            return;
+        }
+
+        const existingName = Object.keys(inventory).find(
+            medicineName =>
+                medicineName.toLowerCase() === name.toLowerCase()
+        );
+
+        if (existingName) {
+            alert("A medicine with this name already exists.");
+            return;
+        }
+
+        const newMedicine = {
+            name,
+            category,
+            stock,
+            price,
+            rx
+        };
+
+        // Keep copies so failed storage does not leave partial changes.
+        const previousProducts = localStorage.getItem(
+            "kangChemistProducts"
+        );
+        const previousStock = localStorage.getItem("kangChemistStock");
+
+        try {
+            inventory[name] = newMedicine;
+
+            const productsToSave = {};
+            Object.values(inventory).forEach(product => {
+                productsToSave[product.name] = product;
+            });
+
+            const stockToSave = {};
+            Object.values(inventory).forEach(product => {
+                stockToSave[product.name] = product.stock;
+            });
+
+            localStorage.setItem(
+                "kangChemistProducts",
+                JSON.stringify(productsToSave)
+            );
+
+            localStorage.setItem(
+                "kangChemistStock",
+                JSON.stringify(stockToSave)
+            );
+
+            updateLowStockStat();
+
+            alert("Medicine saved successfully!");
+            form.remove();
+
+            // Refresh the inventory list.
+            const search = document.getElementById("inventorySearch");
+            if (search) {
+                search.dispatchEvent(new Event("input", {
+                    bubbles: true
+                }));
+            }
+        } catch (error) {
+            delete inventory[name];
+
+            try {
+                if (previousProducts === null) {
+                    localStorage.removeItem("kangChemistProducts");
+                } else {
+                    localStorage.setItem(
+                        "kangChemistProducts",
+                        previousProducts
+                    );
+                }
+
+                if (previousStock === null) {
+                    localStorage.removeItem("kangChemistStock");
+                } else {
+                    localStorage.setItem(
+                        "kangChemistStock",
+                        previousStock
+                    );
+                }
+            } catch (restoreError) {
+                console.error("Could not restore saved data:", restoreError);
+            }
+
+            console.error("Could not save medicine:", error);
+            alert(
+                "Could not save the medicine. Check browser storage " +
+                "and the Console."
+            );
+        }
+    }
+});
+
+
+// ===============================
+// SALES REPORTS
+// ===============================
+document.getElementById("reportsBtn").addEventListener("click", () => {
+    const today = new Date().toLocaleDateString("en-CA");
+
+    const todaysSales = salesHistory.filter(sale => {
+        return new Date(sale.date).toLocaleDateString("en-CA") === today;
+    });
+
+    const totalSales = todaysSales.reduce(
+        (sum, sale) => sum + sale.total, 0
+    );
+
+    const totalItems = todaysSales.reduce(
+        (sum, sale) => sum + sale.items.reduce(
+            (itemSum, item) => itemSum + item.quantity, 0
+        ), 0
+    );
+
+    const rows = todaysSales.map(sale => `
+        <tr>
+            <td>${escapeHtml(sale.receiptNumber)}</td>
+            <td>${new Date(sale.date).toLocaleString("en-KE")}</td>
+            <td>${escapeHtml(sale.paymentMethod)}</td>
+            <td>${sale.items.reduce((sum, item) => sum + item.quantity, 0)}</td>
+            <td>${fmt(sale.total)}</td>
+        </tr>
+    `).join("");
+
+    const report = document.createElement("div");
+    report.className = "sale-modal";
+
+    report.innerHTML = `
+        <div class="sale-modal-content" style="max-width:850px;">
+            <div class="modal-header">
+                <h2>Today's Sales Report</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Sales</span>
+                    <strong>${fmt(totalSales)}</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Transactions</span>
+                    <strong>${todaysSales.length}</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Items Sold</span>
+                    <strong>${totalItems}</strong>
+                </div>
+            </div>
+
+            <div style="overflow-x:auto; margin-top:20px;">
+                <table style="width:100%; border-collapse:collapse;">
+                    <thead>
+                        <tr>
+                            <th>Receipt</th>
+                            <th>Date</th>
+                            <th>Payment</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rows || `
+                            <tr>
+                                <td colspan="5">No sales recorded today.</td>
+                            </tr>
+                        `}
+                    </tbody>
+                </table>
+            </div>
+
+            <button class="pay-btn print-report" style="margin-top:20px;">
+                Print Report
+            </button>
+        </div>
+    `;
+
+    document.body.appendChild(report);
+
+    report.querySelector(".close-modal").addEventListener(
+        "click", () => report.remove()
+    );
+
+    report.addEventListener("click", event => {
+        if (event.target === report) report.remove();
+    });
+
+    report.querySelector(".print-report").addEventListener(
+        "click", () => window.print()
+    );
+});
+// ===============================
+// START-UP
+// ===============================
+updateLowStockStat();
+updateCartTotal();;
+// ========================================
+// SALES HISTORY - VIEW AND SEARCH RECORDS
+// ========================================
+
+document.getElementById("salesHistoryBtn").addEventListener("click", () => {
+
+    const modal = document.createElement("div");
+    modal.className = "sale-modal";
+
+    modal.innerHTML = `
+        <div class="sale-modal-content" style="max-width:1000px;">
+
+            <div class="modal-header">
+                <h2>Sales History</h2>
+                <button type="button" class="close-modal">&times;</button>
+            </div>
+
+            <p>Total recorded sales: <strong id="salesCount">0</strong></p>
+
+            <input
+                type="text"
+                id="salesSearch"
+                placeholder="Search by receipt number, payment method or medicine..."
+                style="width:100%; padding:12px; margin-bottom:15px;"
+            >
+
+            <div style="overflow-x:auto; max-height:60vh; overflow-y:auto;">
+
+                <table style="width:100%; border-collapse:collapse;">
+
+                    <thead>
+                        <tr>
+                            <th style="padding:10px; text-align:left;">Receipt No.</th>
+                            <th style="padding:10px; text-align:left;">Date</th>
+                            <th style="padding:10px; text-align:left;">Payment</th>
+                            <th style="padding:10px; text-align:right;">Total</th>
+                            <th style="padding:10px;">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="salesHistoryTable"></tbody>
+
+                </table>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+
+    const tbody = modal.querySelector("#salesHistoryTable");
+    const search = modal.querySelector("#salesSearch");
+    const count = modal.querySelector("#salesCount");
+
+    function renderSales() {
+
+        const query = search.value.trim().toLowerCase();
+
+        const filteredSales = salesHistory
+            .slice()
+            .reverse()
+            .filter(sale => {
+
+                const itemNames = sale.items
+                    .map(item => item.name)
+                    .join(" ")
+                    .toLowerCase();
+
+                return (
+                    sale.receiptNumber.toLowerCase().includes(query) ||
+                    sale.paymentMethod.toLowerCase().includes(query) ||
+                    itemNames.includes(query) ||
+                    new Date(sale.date).toLocaleString().toLowerCase().includes(query)
+                );
+            });
+
+        count.textContent = salesHistory.length;
+
+        if (filteredSales.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" style="padding:15px; text-align:center;">
+                        No sales records found.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tbody.innerHTML = filteredSales.map(sale => {
+
+            const date = new Date(sale.date).toLocaleString("en-KE");
+
+            return `
+                <tr>
+                    <td style="padding:10px; border-bottom:1px solid #ddd;">
+                        ${escapeHtml(sale.receiptNumber)}
+                    </td>
+
+                    <td style="padding:10px; border-bottom:1px solid #ddd;">
+                        ${escapeHtml(date)}
+                    </td>
+
+                    <td style="padding:10px; border-bottom:1px solid #ddd;">
+                        ${escapeHtml(sale.paymentMethod)}
+                    </td>
+
+                    <td style="padding:10px; text-align:right; border-bottom:1px solid #ddd;">
+                        ${fmt(sale.total)}
+                    </td>
+
+                    <td style="padding:10px; text-align:center; border-bottom:1px solid #ddd;">
+                        <button
+                            type="button"
+                            class="action-btn view-sale-btn"
+                            data-receipt="${escapeHtml(sale.receiptNumber)}"
+                        >
+                            View / Reprint
+                        </button>
+                    </td>
+                </tr>
+            `;
+
+        }).join("");
+    }
+
+    search.addEventListener("input", renderSales);
+
+    tbody.addEventListener("click", event => {
+
+        const button = event.target.closest(".view-sale-btn");
+
+        if (!button) return;
+
+        const sale = salesHistory.find(
+            item => item.receiptNumber === button.dataset.receipt
+        );
+
+        if (!sale) {
+            alert("Sales record not found.");
+            return;
+        }
+
+        const payment = {
+            method: sale.paymentMethod,
+            received: sale.paymentDetails?.received || 0,
+            change: sale.paymentDetails?.change || 0,
+            phone: sale.paymentDetails?.phone || ""
+        };
+
+        const summary = {
+            items: sale.items,
+            subtotal: sale.subtotal,
+            tax: sale.tax,
+            total: sale.total
+        };
+
+        showReceipt(
+            summary,
+            payment,
+            sale.receiptNumber,
+            sale.date,
+            true
+        );
+    });
+
+    modal.querySelector(".close-modal").addEventListener("click", () => {
+        modal.remove();
+    });
+
+    renderSales();
+});
+
+    </script>
+  </body>
+</html>
